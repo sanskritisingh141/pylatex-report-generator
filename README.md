@@ -52,9 +52,13 @@ pylatex-report-generator/
 │
 ├── src/
 │ └── generate_report.py
+│ └── process_force_data.py
+│ └── read_force_data.py
+│ └── test_tikz_plot.py
 │
 ├── outputs/
 │ └── final_report.pdf
+│ └── test_sfd_bmd.pdf
 │
 ├── requirements.txt
 └── README.md
