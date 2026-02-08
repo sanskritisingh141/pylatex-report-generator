@@ -1,0 +1,111 @@
+\documentclass{article}%
+\usepackage[T1]{fontenc}%
+\usepackage[utf8]{inputenc}%
+\usepackage{lmodern}%
+\usepackage{textcomp}%
+\usepackage{lastpage}%
+\usepackage{tikz}%
+\usepackage{pgfplots}%
+\usepackage{graphicx}%
+\usepackage{longtable}%
+%
+\pgfplotsset{compat=newest}%
+\title{Engineering Report: Shear Force and Bending Moment Diagrams}%
+\author{Sanskriti Singh}%
+\date{\today}%
+%
+\begin{document}%
+\normalsize%
+\maketitle%
+\newpage%
+\tableofcontents%
+\newpage%
+\section{Introduction}%
+\label{sec:Introduction}%
+This report presents the shear force and bending moment analysis of a simply supported beam. The report is generated automatically using Python and PyLaTeX, with force data read from an Excel file.
+
+%
+\section{Beam Description}%
+\label{sec:BeamDescription}%
+
+
+\begin{figure}[h!]%
+\centering%
+\includegraphics[width=0.8\textwidth]{C:/Users/sansk/OneDrive/Dokumen/pylatex-report-generator/data/beam.png}%
+\caption{Simply Supported Beam}%
+\end{figure}
+
+%
+\section{Data Source}%
+\label{sec:DataSource}%
+The force values used for analysis are read directly from the provided Excel file containing shear force and bending moment data at discrete positions along the beam.
+
+%
+\section{Input Force Data}%
+\label{sec:InputForceData}%
+\begin{longtable}{|c|c|c|}%
+\hline%
+x (m)&Shear Force (kN)&Bending Moment (kNm)\\%
+\hline%
+0.0&45.0&0.0\\%
+1.5&36.0&60.75\\%
+3.0&27.0&108.0\\%
+4.5&18.0&141.75\\%
+6.0&9.0&162.0\\%
+7.5&0.0&168.75\\%
+9.0&{-}9.0&162.0\\%
+10.5&{-}18.0&141.75\\%
+12.0&27.0&108.0\\%
+13.5&{-}36.0&60.75\\%
+15.0&{-}45.0&0.0\\%
+\hline%
+\end{longtable}
+
+%
+\section{Analysis}%
+\label{sec:Analysis}%
+
+\subsection*{Shear Force Diagram}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    xlabel={Beam Length (m)},
+    ylabel={Shear Force (kN)},
+    grid=both,
+    width=12cm,
+    height=7cm,
+    axis lines=middle
+]
+\addplot[thick, blue, mark=*] coordinates {
+(0.0,45) (1.5,36) (3.0,27) (4.5,18) (6.0,9) (7.5,0) (9.0,-9) (10.5,-18) (12.0,27) (13.5,-36) (15.0,-45)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+%
+
+\subsection*{Bending Moment Diagram}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    xlabel={Beam Length (m)},
+    ylabel={Bending Moment (kNm)},
+    grid=both,
+    width=12cm,
+    height=7cm,
+    axis lines=middle
+]
+\addplot[thick, red, mark=*] coordinates {
+(0.0,0.0) (1.5,60.75) (3.0,108.0) (4.5,141.75) (6.0,162.0) (7.5,168.75) (9.0,162.0) (10.5,141.75) (12.0,108.0) (13.5,60.75) (15.0,0.0)
+};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+%
+\section{Summary}%
+\label{sec:Summary}%
+A Shear Force Diagram (SFD) is a graphical representation that shows how internal shear force varies along the length of a beam under applied loads. A Bending Moment Diagram (BMD) illustrates how internal bending moment varies along the beam, indicating regions of maximum bending.
+
+%
+\end{document}
