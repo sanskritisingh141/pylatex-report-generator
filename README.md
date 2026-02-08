@@ -1,0 +1,1 @@
+# pylatex-report-generator
